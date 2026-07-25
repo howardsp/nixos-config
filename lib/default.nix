@@ -3,7 +3,7 @@
 # These two functions (mkLinuxHost and mkDarwinHost) are the only
 # abstraction layer. Everything else is plain modules.
 { inputs, nixpkgs, nixpkgs2505, nixpkgs-unstable, home-manager, darwin,
-  nix-homebrew, homebrew-bundle, homebrew-core, homebrew-cask, claude-desktop, llm-agents, ... }:
+  nix-homebrew, homebrew-bundle, homebrew-core, homebrew-cask, claude-desktop, llm-agents, nix-flatpak, ... }:
 let
   # Build an unstable overlay so modules can use pkgs-unstable
   mkUnstable = system: import nixpkgs-unstable {
@@ -66,6 +66,9 @@ in {
 
       # Overlays (see ../overlays/)
       ] ++ (import ../overlays { inherit claude-desktop; }) ++ [
+
+      # Flatpak declarative package management
+      nix-flatpak.nixosModules.nix-flatpak
 
       # Home Manager as NixOS module
       home-manager.nixosModules.home-manager

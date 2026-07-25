@@ -5,7 +5,7 @@
 # │  For cross-platform → modules/common/packages.nix      │
 # │  For macOS-only     → modules/darwin/packages.nix       │
 # └─────────────────────────────────────────────────────────┘
-{ config, lib, pkgs, pkgs-unstable, pkgs-2505,... }:
+{ config, lib, pkgs, pkgs-unstable, pkgs-2505, ... }:
 {
   # ── Feature Toggles ──────────────────────────────────────
   # Override these per-host: e.g. `features.office.enable = false;`
@@ -36,8 +36,8 @@ config.environment.systemPackages = with pkgs;
       cmake                 # build system generator
       jdk                   # Java Development Kit
       direnv              # per-directory environment variables
-      postgresql
-      obsidian
+      postgresql            # relational database server and client tools
+      obsidian              # Markdown-based personal knowledge base
 
       # ── Containers ──────────────────────────────────────
       docker-compose        # multi-container Docker orchestration
@@ -51,8 +51,6 @@ config.environment.systemPackages = with pkgs;
       iputils             # ping and other IP utilities
       iptables            # Linux firewall rules
       traceroute          # trace network path to host
-
-
 
       # ── Wayland Utilities ────────────────────────────
       wl-clipboard          # clipboard access from the terminal (wl-copy/wl-paste)
@@ -91,8 +89,8 @@ config.environment.systemPackages = with pkgs;
     ]
     ++ lib.optionals config.features.citrix.enable [
       pkgs-2505.citrix_workspace  # Citrix virtual desktop client      
-      pkgs-2505.pcsclite
-      pkgs-2505.ibus
+      pkgs-2505.pcsclite          # smart-card daemon and PC/SC library
+      pkgs-2505.ibus              # multilingual input-method framework
     ]
     ++ lib.optionals config.features.qemu.enable [
       virt-viewer         # VM display viewer (SPICE/VNC)

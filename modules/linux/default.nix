@@ -3,6 +3,7 @@
 {
   imports = [
     ./packages.nix
+    ./packages-llm.nix
     ./gnome.nix
     ./ollama.nix
     ./sound.nix
@@ -44,6 +45,10 @@
 
   # ── Flatpak ──────────────────────────────────────────────
   services.flatpak.enable = true;
+  services.flatpak.packages = [
+    "com.bitwarden.desktop"
+    "io.github.maniacx.BudsLink"
+  ];
 
   # ── Font Rendering ───────────────────────────────────────
   fonts.enableDefaultPackages = true;

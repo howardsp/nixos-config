@@ -18,6 +18,7 @@
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     claude-desktop.url = "github:aaddrick/claude-desktop-debian/5c8191e82f8b7ed7814272c5d9b9e57e3c726f58";
     llm-agents.url = "github:numtide/llm-agents.nix";
+    nix-flatpak.url = "github:gmodena/nix-flatpak";
 
     # ── Home Manager ──────────────────────────────────────
     home-manager = {
@@ -37,10 +38,10 @@
   };
 
   outputs = { self, nixpkgs, nixpkgs-unstable, nixpkgs2505, home-manager, darwin,
-              nix-homebrew, homebrew-bundle, homebrew-core, homebrew-cask, claude-desktop, llm-agents, ... }@inputs:
+              nix-homebrew, homebrew-bundle, homebrew-core, homebrew-cask, claude-desktop, llm-agents, nix-flatpak, ... }@inputs:
   let
     lib = import ./lib { inherit inputs nixpkgs nixpkgs-unstable nixpkgs2505 home-manager darwin
-                                nix-homebrew homebrew-bundle homebrew-core homebrew-cask claude-desktop llm-agents; };
+                                nix-homebrew homebrew-bundle homebrew-core homebrew-cask claude-desktop llm-agents nix-flatpak; };
   in {
     # ── NixOS Hosts ───────────────────────────────────────
     nixosConfigurations = {
