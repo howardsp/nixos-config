@@ -8,9 +8,8 @@
   
 
   # ── Kernel ───────────────────────────────────────────────
-  boot.kernelPackages = lib.mkForce pkgs.linuxPackages_6_18;
-  boot.kernelModules = [ "kvm-amd" "cpufreq_performance" "v4l2loopback" ];
-  boot.extraModulePackages = [ pkgs.linuxKernel.packages.linux_6_18.v4l2loopback ];
+  # Use the supported kernel selected by the pinned NixOS release.
+  boot.kernelModules = [ "kvm-amd" "cpufreq_performance" ];
 
 
   features.ollama.enable = true;

@@ -84,7 +84,6 @@ config.environment.systemPackages = with pkgs;
       cameractrls         # webcam controls (CLI)
       cameractrls-gtk4    # webcam controls (GTK4 GUI)
       obs-studio          # screen recording and live streaming
-      linuxPackages.v4l2loopback  # virtual webcam kernel module
       v4l-utils           # Video4Linux utilities
     ]
     ++ lib.optionals config.features.citrix.enable [
@@ -98,4 +97,12 @@ config.environment.systemPackages = with pkgs;
       virt-top            # VM resource monitor (like top for VMs)
       virt-manager        # VM management GUI
     ];
+
+  # Build and load the virtual-webcam module for the selected system kernel.
+  config.boot.extraModulePackages =
+    lib.mkIf config.features.webcam.enable [
+      config.boot.kernelPackages.v4l2loopback
+    ];
+  config.boot.kernelModules =
+    lib.mkIf config.features.webcam.enable [ "v4l2loopback" ];
 }

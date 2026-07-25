@@ -1,9 +1,4 @@
 # hosts/ruger/default.nix — Howard's primary workstation (AMD)
-#
-# Runs the bleeding-edge 7.0 kernel (see boot.kernelPackages below).
-# NOTE: v4l2loopback is listed in boot.kernelModules but its matching
-# extraModulePackages entry is commented out, so the virtual-webcam
-# module is NOT built for this kernel (see boot.extraModulePackages).
 { config, lib, pkgs, ... }:
 {
   imports = [
@@ -16,9 +11,8 @@
   features.ollama.enable = true;
 
   # ── Kernel ───────────────────────────────────────────────
-  boot.kernelPackages = lib.mkForce pkgs.linuxPackages_7_0;
-  boot.kernelModules = [ "kvm-amd" "cpufreq_performance" "v4l2loopback" ];
-  #boot.extraModulePackages = [ pkgs.linuxKernel.packages.linux_6_19.v4l2loopback ];
+  # Use the supported kernel selected by the pinned NixOS release.
+  boot.kernelModules = [ "kvm-amd" "cpufreq_performance" ];
 
   # ── Boot ─────────────────────────────────────────────────
   boot.loader.systemd-boot.enable = true;

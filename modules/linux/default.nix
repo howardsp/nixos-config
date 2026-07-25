@@ -72,6 +72,7 @@
       "lxd"               # LXD containers
       "input"             # input devices
       "plugdev"           # USB devices
+      "render"
     ];
   };
   users.groups.libvirtd.members = [ username ];
