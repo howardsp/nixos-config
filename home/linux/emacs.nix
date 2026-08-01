@@ -13,8 +13,15 @@
       use-package          # declarative package config (bundled in Emacs 29+, kept for compat)
 
       # Languages
-      nix-mode             # Nix syntax
-      cmake-mode           # CMake syntax
+      nix-mode              # Nix syntax
+      cmake-mode            # CMake syntax
+      yaml-mode              # YAML syntax
+      markdown-mode           # Markdown syntax
+      json-mode              # JSON syntax
+      toml-mode              # TOML syntax
+      dockerfile-mode          # Dockerfile syntax
+      git-modes              # .gitignore / .gitconfig / .gitattributes syntax
+      csv-mode               # CSV syntax
 
       # UI
       all-the-icons        # icon fonts for modeline / dired

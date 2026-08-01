@@ -23,6 +23,33 @@
 
 (use-package cmake-mode)
 
+(use-package yaml-mode
+  :mode ("\\.ya?ml\\'" . yaml-mode))
+
+(use-package markdown-mode
+  :mode ("\\.md\\'" . gfm-mode))
+
+(use-package json-mode
+  :mode "\\.json\\'")
+
+(use-package toml-mode
+  :mode "\\.toml\\'")
+
+(use-package dockerfile-mode
+  :mode ("Dockerfile\\'" . dockerfile-mode))
+
+(use-package gitignore-mode
+  :mode "/\\.gitignore\\'")
+
+(use-package gitconfig-mode
+  :mode "/\\.gitconfig\\'")
+
+(use-package gitattributes-mode
+  :mode "/\\.gitattributes\\'")
+
+(use-package csv-mode
+  :mode "\\.csv\\'")
+
 ;; ── UI ────────────────────────────────────────────────────────────────────
 (use-package all-the-icons
   :if (display-graphic-p))

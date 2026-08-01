@@ -32,28 +32,28 @@
       pkgs-llm-agents.claude-plugins            # plugin collection and manager for Claude Code
       pkgs-llm-agents.claudebox                 # sandboxed environment for running Claude Code
       #pkgs-llm-agents.claw-code                # terminal-based AI coding assistant
-      pkgs-llm-agents.cli-proxy-api             # OpenAI-compatible proxy for multiple AI CLIs
+      #pkgs-llm-agents.cli-proxy-api             # OpenAI-compatible proxy for multiple AI CLIs
       #pkgs-llm-agents.code                     # terminal coding-agent client
       #pkgs-llm-agents.code-review-graph        # graph-based AI code-review tool
-      pkgs-llm-agents.codegraph                 # builds code graphs for agent context and navigation
+      #pkgs-llm-agents.codegraph                 # builds code graphs for agent context and navigation
       #pkgs-llm-agents.coderabbit-cli           # AI code reviews from the command line
       pkgs-llm-agents.codex                     # OpenAI's terminal coding agent
       pkgs-llm-agents.codex-acp                 # exposes Codex through the Agent Client Protocol
       pkgs-llm-agents.codex-auth                # authentication helper for Codex clients
-      pkgs-llm-agents.context-hub               # collects and shares context among AI agents
+      #pkgs-llm-agents.context-hub               # collects and shares context among AI agents
       pkgs-llm-agents.copilot-cli               # GitHub Copilot agent in the terminal
       pkgs-llm-agents.copilot-language-server   # language server backing Copilot integrations
       #pkgs-llm-agents.crush                    # terminal AI coding agent from Charm
       pkgs-llm-agents.ctx                       # manages compact reusable context for AI agents
-      pkgs-llm-agents.cubic                     # AI coding assistant and agent workflow tool
+      #pkgs-llm-agents.cubic                     # AI coding assistant and agent workflow tool
       pkgs-llm-agents.cursor-agent              # Cursor's headless coding-agent CLI
       #pkgs-llm-agents.droid                    # Factory's autonomous coding-agent CLI
       pkgs-llm-agents.eca                       # editor-integrated coding agent
       pkgs-llm-agents.entire                    # captures and manages AI-generated development history
       #pkgs-llm-agents.fence                    # sandbox and permission guard for AI agents
       pkgs-llm-agents.forgecode                 # terminal-based agentic coding assistant
-      pkgs-llm-agents.gascity                   # multi-agent software-development orchestration tool
-      pkgs-llm-agents.gastown                   # workspace manager for fleets of coding agents
+      #pkgs-llm-agents.gascity                   # multi-agent software-development orchestration tool
+      #pkgs-llm-agents.gastown                   # workspace manager for fleets of coding agents
       #pkgs-llm-agents.gemini-cli               # Google's Gemini coding CLI; declared in common packages
       #pkgs-llm-agents.git-surgeon              # AI-assisted Git history repair tool
       #pkgs-llm-agents.gitbutler                # Git client for branch and change management
@@ -62,10 +62,10 @@
       pkgs-llm-agents.gnhf                      # terminal utility for agent-assisted development
       pkgs-llm-agents.gno                       # command-line AI coding agent
       pkgs-llm-agents.goose-cli                 # Block's extensible local AI agent
-      pkgs-llm-agents.grok                      # xAI Grok command-line client
+      #pkgs-llm-agents.grok                      # xAI Grok command-line client
       pkgs-llm-agents.handy                     # desktop speech-to-text assistant
       pkgs-llm-agents.happy-coder               # mobile and web companion for coding agents
-      pkgs-llm-agents.herdr                     # orchestrates teams of coding agents
+      #pkgs-llm-agents.herdr                     # orchestrates teams of coding agents
       #pkgs-llm-agents.hermes-agent             # Nous Research's general-purpose AI agent
       #pkgs-llm-agents.hermes-desktop           # desktop interface for Hermes Agent
       #pkgs-llm-agents.hermes-hud               # heads-up display for Hermes Agent activity
@@ -77,9 +77,9 @@
       #pkgs-llm-agents.junie                    # JetBrains AI coding-agent CLI
       pkgs-llm-agents.kilocode-cli              # command-line client for the Kilo Code agent
       pkgs-llm-agents.kimi-code                 # Moonshot AI's terminal coding agent
-      pkgs-llm-agents.lean-ctx                  # reduces code context sent to language models
-      pkgs-llm-agents.letta-code                # stateful coding agent built on Letta
-      pkgs-llm-agents.localgpt                   # private assistant backed by local language models
+      #pkgs-llm-agents.lean-ctx                  # reduces code context sent to language models
+      #pkgs-llm-agents.letta-code                # stateful coding agent built on Letta
+      #pkgs-llm-agents.localgpt                   # private assistant backed by local language models
       #pkgs-llm-agents.mardi-gras                # multi-agent orchestration tool; disabled due to missing dependency
       #pkgs-llm-agents.mcporter                  # discovers and invokes MCP servers from the CLI
       #pkgs-llm-agents.memvid-cli                # CLI for building and querying portable AI memory
@@ -110,7 +110,7 @@
       #pkgs-llm-agents.ralph-tui                # terminal UI for autonomous Ralph coding loops
       #pkgs-llm-agents.reasonix                 # Nix-focused AI reasoning and assistance tool
       #pkgs-llm-agents.rtk                      # token-saving wrapper around developer commands
-      pkgs-llm-agents.sandbox-runtime           # isolated runtime for safely executing agent code
+      #pkgs-llm-agents.sandbox-runtime           # isolated runtime for safely executing agent code
       #pkgs-llm-agents.semble                   # agentic software-development workflow tool
       #pkgs-llm-agents.showboat                 # records and presents reproducible coding demos
       #pkgs-llm-agents.sidecar                  # companion process for local coding agents

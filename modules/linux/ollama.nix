@@ -18,8 +18,7 @@
 
     services.ollama = {
       package = pkgs.ollama-rocm; #pkgs-unstable.ollama;
-      enable = true;
-      acceleration = "rocm";
+      enable = true;      
       host = "0.0.0.0";
       port = 11434;
 
