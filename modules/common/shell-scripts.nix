@@ -22,6 +22,7 @@
 
     # Show diff between last two NixOS generations
     (pkgs.writeShellScriptBin "nixdiff" ''
+      tput rmam
       PROFILES=(/nix/var/nix/profiles/system-*-link)
       COUNT=''${#PROFILES[@]}
       if [ "$COUNT" -lt 2 ]; then
@@ -32,6 +33,7 @@
       CURR="''${PROFILES[$((COUNT-1))]}"
       echo "Comparing: $(basename "$PREV") → $(basename "$CURR")"
       nvd diff "$PREV" "$CURR"
+      tput smam
     '')
   ];
 }

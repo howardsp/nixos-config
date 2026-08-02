@@ -12,7 +12,6 @@
    
   services.desktopManager.gnome.enable = true;
   services.udev.packages = [ pkgs.gnome-settings-daemon ];
-  services.dbus.packages = [ pkgs.gnome2.GConf ];
   programs.dconf.enable = true;
 
   services.gnome.gnome-keyring.enable = true;
@@ -54,6 +53,7 @@
     gnomeExtensions.just-perfection
     pkgs-unstable.gnomeExtensions.appindicator
     gnomeExtensions.vitals
+    gjs                 # required by appindicator extension's StatusNotifier watcher
     gnomeExtensions.transparent-window-moving
     gnomeExtensions.pop-shell
     gnomeExtensions.desktop-icons-ng-ding

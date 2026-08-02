@@ -20,9 +20,11 @@
 
   # ── Performance: AMD-specific ────────────────────────────
   boot.kernelParams = [
-    "zswap.enabled=1"
     "amd_pstate=active"
     "mitigations=off"
+    # Disable DC IPS (idle power states) — works around random external
+    # monitor blanking on Strix Halo / DCN 3.5 (Radeon 8060S).
+    "amdgpu.dcdebugmask=0x800"
   ];
   powerManagement.cpuFreqGovernor = "performance";
 
