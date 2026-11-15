@@ -8,7 +8,9 @@
   
 
   # ── Kernel ───────────────────────────────────────────────
-  # Use the supported kernel selected by the pinned NixOS release.
+  # linuxPackages_latest tracks the newest kernel in nixpkgs
+  # (currently 7.2; 7.3 isn't packaged yet).
+  boot.kernelPackages = pkgs.linuxPackages_latest;
   boot.kernelModules = [ "kvm-amd" "cpufreq_performance" ];
 
 
