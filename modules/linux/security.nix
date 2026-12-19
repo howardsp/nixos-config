@@ -1,12 +1,12 @@
 # modules/linux/security.nix — Security hardening for desktop use
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, username, ... }:
 {
   # ── Sudo ─────────────────────────────────────────────────
   security.sudo = {
     enable = true;
     wheelNeedsPassword = true;
     extraConfig = ''
-      Defaults timestamp_timeout=30
+      Defaults timestamp_timeout=5
       Defaults passwd_tries=5
     '';
   };
@@ -21,6 +21,11 @@
     "net.ipv4.conf.default.accept_redirects" = 0;
     "net.ipv6.conf.all.accept_redirects" = 0;
     "net.ipv6.conf.default.accept_redirects" = 0;
+    "net.ipv4.conf.all.send_redirects" = 0;
+    "net.ipv4.conf.default.send_redirects" = 0;
+    "kernel.unprivileged_bpf_disabled" = 1;  # Only privileged users load BPF
+    "net.core.bpf_jit_harden" = 2;
+    "kernel.yama.ptrace_scope" = 1;          # ptrace only own descendants
   };
 
   # ── Automatic Security Updates ───────────────────────────
@@ -34,6 +39,9 @@
       PasswordAuthentication = false;
       PermitRootLogin = "no";
       X11Forwarding = false;
+      KbdInteractiveAuthentication = false;
+      AllowUsers = [ username ];
+      MaxAuthTries = 3;
     };
   };
 }

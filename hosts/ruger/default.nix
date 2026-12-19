@@ -9,6 +9,7 @@
   features.qemu.enable = true;
   features.citrix.enable = false;
   features.ollama.enable = true;
+  features.postgres.enable = true;
 
   # ── Kernel ───────────────────────────────────────────────
   # Use the supported kernel selected by the pinned NixOS release.
@@ -22,7 +23,6 @@
   boot.kernelParams = [
     "zswap.enabled=1"
     "amd_pstate=active"
-    "mitigations=off"         # max perf, disable Spectre/Meltdown mitigations
   ];
   powerManagement.cpuFreqGovernor = "performance";
 
@@ -34,7 +34,7 @@
 
   # ── Firewall ─────────────────────────────────────────────
   networking.firewall.enable = true;
-  networking.firewall.allowedTCPPorts = [ 8123 24800 ];
+  networking.firewall.allowedTCPPorts = [ 24800 ];
   networking.firewall.allowedUDPPorts = [ 24800 ];
 
 }

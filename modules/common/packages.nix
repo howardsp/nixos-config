@@ -8,6 +8,11 @@
 # └─────────────────────────────────────────────────────────┘
 { pkgs, pkgs-unstable, pkgs-llm-agents, ... }:
 {
+  # yt-dlp from unstable, as an overlay so mpv gets it too: 26.05's deno (a
+  # yt-dlp dependency) isn't in the binary cache and its rusty-v8 build fails.
+  # Drop this once 26.05 builds again.
+  nixpkgs.overlays = [ (_: _: { inherit (pkgs-unstable) yt-dlp; }) ];
+
   environment.systemPackages = with pkgs; [
     # ── Shells & Prompts ────────────────────────────────
     bash                # bash shell

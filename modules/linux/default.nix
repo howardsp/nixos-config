@@ -14,6 +14,7 @@
     ./virtualisation.nix
     ./steam.nix
     ./containers.nix
+    ./postgres.nix
   ];
 
   # ── Locale & Time ────────────────────────────────────────
@@ -24,30 +25,16 @@
   # ── Host Identity ────────────────────────────────────────
   networking.hostName = host;
 
-  # ── PostgreSQL ───────────────────────────────────────────
-  # NOTE: runs on EVERY Linux host (not feature-gated) and grants the
-  # desktop user SUPERUSER. Listens on localhost only (NixOS default).
-  # Consider gating behind a `features.postgres` toggle if a host
-  # doesn't need it.
-  services.postgresql = {
-    enable = true;
-    ensureDatabases = [ "paperclip" ];
-    ensureUsers = [
-      {
-        name = username;
-        ensureClauses = {
-          login = true;
-          superuser = true;
-        };
-      }
-    ];
-  };
-
   # ── Flatpak ──────────────────────────────────────────────
   services.flatpak.enable = true;
   services.flatpak.packages = [
     "com.bitwarden.desktop"
     "io.github.maniacx.BudsLink"
+    "us.zoom.Zoom"
+    "org.onlyoffice.desktopeditors"
+    "com.google.Chrome"
+    "com.microsoft.Edge"
+    "com.github.tchx84.Flatseal"
   ];
 
   # ── Font Rendering ───────────────────────────────────────
@@ -69,7 +56,6 @@
       "docker"            # containers
       "libvirtd"          # VMs
       "qemu-libvirtd"     # QEMU
-      "lxd"               # LXD containers
       "input"             # input devices
       "plugdev"           # USB devices
       "render"

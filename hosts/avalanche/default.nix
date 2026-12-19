@@ -15,6 +15,7 @@
 
 
   features.ollama.enable = true;
+  features.postgres.enable = true;
 
   # ── Boot ─────────────────────────────────────────────────
   boot.loader.systemd-boot.enable = true;
@@ -23,7 +24,6 @@
   # ── Performance: AMD-specific ────────────────────────────
   boot.kernelParams = [
     "amd_pstate=active"
-    "mitigations=off"
     # Disable DC IPS (idle power states) — works around random external
     # monitor blanking on Strix Halo / DCN 3.5 (Radeon 8060S).
     "amdgpu.dcdebugmask=0x800"
@@ -38,10 +38,11 @@
 
   
   # ── Firewall ─────────────────────────────────────────────
-  # 8123  = Home Assistant UI (container, when features.homeassistant is on)
+  # 8123 (Home Assistant) is opened by modules/linux/containers.nix when
+  # features.homeassistant is on.
   # 24800 = Deskflow/Synergy software KVM
-  # 54329 = TODO: document what listens here (opened TCP+UDP)
+  # 54329 = TODO: document what listens here (opened TCP+UDP), or close it
   networking.firewall.enable = true;
-  networking.firewall.allowedTCPPorts = [ 8123 24800 54329 ];
+  networking.firewall.allowedTCPPorts = [ 24800 54329 ];
   networking.firewall.allowedUDPPorts = [ 24800 54329 ];
 }

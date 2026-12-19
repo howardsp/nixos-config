@@ -13,12 +13,6 @@
   #nix.settings.optimise.automatic = true;  # mac doesn't like this
   nix.settings.warn-dirty = false;
 
-  nix.gc = {
-    automatic = true;
-    #interval = "weekly";
-    options = "--delete-older-than 30d";
-  };
-
   # ── ZSH as default shell ─────────────────────────────────
   programs.zsh.enable = true;
 

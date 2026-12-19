@@ -7,6 +7,8 @@
     defaultEditor = true;
     viAlias = true;
     vimAlias = true;
+    withRuby = false;     # no Ruby or Python plugins in use
+    withPython3 = false;
     extraConfig = ''
       set number
       set relativenumber

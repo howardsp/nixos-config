@@ -49,6 +49,11 @@ in {
       # and drop the exception as soon as nothing pulls it in.
       { nixpkgs.config.permittedInsecurePackages = [
           "libsoup-2.74.3"
+          # GHSA-v7p5-939x-236r (QCOW2 metadata corruption -> host file
+          # exfiltration). Pulled in via libvirt; only matters if running
+          # untrusted guest images under cloud-hypervisor. Drop once nixpkgs
+          # ships a fixed version.
+          "cloud-hypervisor-53.1"
         ];
       }
       

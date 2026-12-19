@@ -13,6 +13,9 @@ result-*
 .DS_Store
 Thumbs.db
 
+# Large local model weights
+models/
+
 # Temporary files
 *.tmp
 *.bak

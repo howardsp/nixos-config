@@ -34,7 +34,7 @@
 
     # ── ArcMenu ────────────────────────────────────────────
     "org/gnome/shell/extensions/arcmenu" = {
-      menu-button-icon = "Distro_Icon";
+      menu-button-icon = "resource:///org/gnome/shell/extensions/arcmenu/icons/scalable/actions/distro-nixos.svg";
       distro-icon = 0;
       menu-button-postion-offset = 2;
       menu-layout = "Whisker";

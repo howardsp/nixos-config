@@ -1,8 +1,9 @@
 # modules/linux/packages-llm.nix — Linux-only LLM and AI packages
-{ pkgs, pkgs-llm-agents, ... }:
+{ pkgs, pkgs-llm-agents, pkgs-unstable, ... }:
 {
   environment.systemPackages = with pkgs; [
-      lmstudio                                  # desktop app for running local LLMs
+      pkgs-unstable.lmstudio                                  # desktop app for running local LLMs
+      pkgs-unstable.huggingface-cli
       pkgs-llm-agents.agent-deck                # terminal session manager for coding agents
       pkgs-llm-agents.agentsview                # desktop viewer for managing AI agent sessions
       pkgs-llm-agents.aionui                    # graphical interface for multiple AI agents

@@ -1,9 +1,10 @@
 # modules/linux/ollama.nix — Ollama local LLM server
 #
 # Toggle per-host with `features.ollama.enable = true;`.
-# SECURITY: OLLAMA_HOST=0.0.0.0 binds the API to every interface so other
-# LAN devices can use it. The NixOS firewall does NOT open port 11434 here,
-# so remote access additionally requires a per-host firewall rule.
+# SECURITY: the API has no authentication, so it binds to localhost only.
+# For LAN access, set `services.ollama.host` per-host and open 11434 on a
+# specific interface (networking.firewall.interfaces."<if>".allowedTCPPorts)
+# or put an authenticating reverse proxy in front.
 { config, lib, pkgs, pkgs-unstable, ... }:
 {
   options.features.ollama.enable =
@@ -19,12 +20,11 @@
     services.ollama = {
       package = pkgs.ollama-rocm; #pkgs-unstable.ollama;
       enable = true;      
-      host = "0.0.0.0";
+      host = "127.0.0.1";   # localhost only; see header note for LAN access
       port = 11434;
 
       environmentVariables = {
-        OLLAMA_REASONING_PARSER = "deepseek_r1"; 
-        OLLAMA_HOST = "0.0.0.0"; # Allow access from other devices on your network
+        OLLAMA_REASONING_PARSER = "deepseek_r1";
       };
     };
   };

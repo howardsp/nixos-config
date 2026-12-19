@@ -37,7 +37,6 @@ config.environment.systemPackages = with pkgs;
       jdk                   # Java Development Kit
       direnv              # per-directory environment variables
       postgresql            # relational database server and client tools
-      obsidian              # Markdown-based personal knowledge base
 
       # ── Containers ──────────────────────────────────────
       docker-compose        # multi-container Docker orchestration
@@ -60,13 +59,10 @@ config.environment.systemPackages = with pkgs;
     ++ lib.optionals config.features.browsers.enable [
       brave               # privacy-focused Chromium browser
       firefox             # Mozilla Firefox
-      google-chrome       # Google Chrome
-      microsoft-edge      # Microsoft Edge
     ]
     ++ lib.optionals config.features.office.enable [
       flameshot           # screenshot tool with annotation
       libreoffice-fresh   # office suite
-      onlyoffice-desktopeditors  # MS Office-compatible suite
       inkscape            # vector graphics editor
     ]
     ++ lib.optionals config.features.photo.enable [
@@ -79,7 +75,6 @@ config.environment.systemPackages = with pkgs;
       mpv                 # minimal scriptable media player
     ]
     ++ lib.optionals config.features.webcam.enable [
-      zoom-us             # Zoom video conferencing
       webex               # Cisco Webex conferencing
       cameractrls         # webcam controls (CLI)
       cameractrls-gtk4    # webcam controls (GTK4 GUI)
