@@ -7,6 +7,9 @@
   # ── Kernel Parameters ────────────────────────────────────
   # Per-host configs set kernelPackages and CPU-specific params.
   # These are universal performance-oriented defaults.
+  # IPv6 fully disabled at boot (sysctl alone misses Wi-Fi interfaces).
+  boot.kernelParams = [ "ipv6.disable=1" ];
+
   boot.kernel.sysctl = {
     # ── Virtual Memory ──────────────────────────────────
     "vm.swappiness" = 10;                    # Prefer RAM over swap

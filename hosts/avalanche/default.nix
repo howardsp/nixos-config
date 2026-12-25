@@ -37,6 +37,9 @@
   networking.firewall.trustedInterfaces = [ "virbr0" ];
 
   
+  # ── Remote Access ────────────────────────────────────────
+  services.flatpak.packages = [ "com.rustdesk.RustDesk" ];
+
   # ── Firewall ─────────────────────────────────────────────
   # 8123 (Home Assistant) is opened by modules/linux/containers.nix when
   # features.homeassistant is on.
